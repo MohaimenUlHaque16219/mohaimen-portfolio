@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohaimen Ul Haque</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--bg:#1a1710;--bg2:#201e14;--bg3:#252218;
+--cream:#e8e0cc;--tan:#c4b99a;--muted:#8a8070;
+--accent:#c8965a;--accent2:#7a9e7e;--accent3:#8b7355;
+--rust:#a0522d;--sage:#6b8f71;--sand:#d4c5a9;
+--border:rgba(200,180,150,0.12);--border2:rgba(200,180,150,0.2);
+--card:#1e1c12;--card2:#232015;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--cream);font-family:'DM Sans',sans-serif;overflow-x:hidden;line-height:1.6}
+.syne{font-family:'Syne',sans-serif}
+.mono{font-family:'Space Mono',monospace}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1rem 2.5rem;display:flex;justify-content:space-between;align-items:center;background:rgba(26,23,16,0.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.logo-text{font-family:'Syne',sans-serif;font-weight:800;font-size:1rem;color:var(--accent);letter-spacing:0.05em}
+nav ul{list-style:none;display:flex;gap:1.8rem}
+nav ul li a{color:var(--muted);text-decoration:none;font-size:0.78rem;font-weight:400;letter-spacing:0.12em;text-transform:uppercase;transition:color 0.2s}
+nav ul li a:hover{color:var(--cream)}
+
+#hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:0 2.5rem;text-align:center}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(200,150,90,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(200,150,90,0.04) 1px,transparent 1px);background-size:50px 50px}
+.hero-scanline{position:absolute;top:0;left:0;right:0;height:2px;background:rgba(200,150,90,0.3);animation:scanline 8s linear infinite}
+@keyframes scanline{0%{top:-2px}100%{top:100%}}
+.hero-content{position:relative;z-index:1;max-width:850px}
+.hero-pixel-badge{display:inline-flex;align-items:center;gap:0.5rem;padding:0.4rem 1rem;background:var(--card);border:1px solid var(--border2);font-family:'Space Mono',monospace;font-size:0.7rem;color:var(--accent);letter-spacing:0.1em;margin-bottom:2rem;opacity:0;animation:fadeUp 0.7s ease 0.2s forwards}
+.pixel-dot{width:6px;height:6px;background:var(--accent2);animation:pixelblink 1.5s step-end infinite}
+@keyframes pixelblink{0%,100%{opacity:1}50%{opacity:0}}
+.hero-name{font-family:'Syne',sans-serif;font-size:clamp(2.8rem,7vw,6.5rem);font-weight:800;line-height:1;margin-bottom:1.2rem;color:var(--cream);opacity:0;animation:fadeUp 0.8s ease 0.4s forwards}
+.hero-name .line2{color:var(--accent);display:block}
+.hero-tagline{font-size:clamp(0.9rem,1.8vw,1.1rem);color:var(--tan);max-width:580px;margin:0 auto 2.5rem;font-weight:300;opacity:0;animation:fadeUp 0.8s ease 0.6s forwards}
+.hero-btns{display:flex;gap:0.8rem;justify-content:center;flex-wrap:wrap;opacity:0;animation:fadeUp 0.8s ease 0.8s forwards}
+.btn-p{padding:0.75rem 2rem;background:var(--accent);color:var(--bg);border:none;font-family:'Syne',sans-serif;font-weight:700;font-size:0.8rem;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;transition:all 0.25s;text-decoration:none;border-radius:2px}
+.btn-p:hover{background:var(--cream);transform:translateY(-2px)}
+.btn-s{padding:0.75rem 2rem;background:transparent;color:var(--tan);border:1px solid var(--border2);font-family:'Syne',sans-serif;font-weight:500;font-size:0.8rem;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;transition:all 0.25s;text-decoration:none;border-radius:2px}
+.btn-s:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+.hero-scroll{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:0.4rem;color:var(--muted);font-family:'Space Mono',monospace;font-size:0.65rem;letter-spacing:0.2em;opacity:0;animation:fadeIn 1s ease 1.5s forwards}
+.scroll-bar{width:1px;height:40px;background:linear-gradient(to bottom,var(--accent),transparent);animation:scrollAnim 2s ease-in-out infinite}
+@keyframes scrollAnim{0%,100%{opacity:0;transform:scaleY(0);transform-origin:top}50%{opacity:1;transform:scaleY(1)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:0.7}}
+
+.status-wrap{padding:0 2.5rem}
+.status-bar{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:1.2rem;padding:0.9rem 1.5rem;background:var(--card);border:1px solid var(--border);border-left:2px solid var(--accent2)}
+.sdot{width:7px;height:7px;background:var(--accent2);animation:pixelblink 2s step-end infinite;flex-shrink:0}
+.slabel{font-family:'Space Mono',monospace;font-size:0.65rem;letter-spacing:0.2em;color:var(--accent2);text-transform:uppercase}
+.stext{color:var(--muted);font-size:0.85rem}
+.stext strong{color:var(--cream)}
+
+section{padding:5.5rem 2.5rem}
+.sec-label{font-family:'Space Mono',monospace;font-size:0.65rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--accent);margin-bottom:0.8rem;display:flex;align-items:center;gap:0.8rem}
+.sec-label::before{content:'';display:block;width:20px;height:1px;background:var(--accent)}
+.sec-title{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,4vw,3rem);font-weight:800;line-height:1.1;margin-bottom:1.5rem}
+.maxw{max-width:1100px;margin:0 auto}
+
+#about{background:var(--bg2)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+.about-text p{color:var(--tan);margin-bottom:1rem;font-size:0.95rem;line-height:1.85}
+.about-text p strong{color:var(--cream)}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border)}
+.stat-box{background:var(--card);padding:1.8rem;text-align:center}
+.stat-n{font-family:'Syne',sans-serif;font-size:2.2rem;font-weight:800;color:var(--accent);display:block}
+.stat-l{font-family:'Space Mono',monospace;font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-top:0.3rem}
+
+#projects{background:var(--bg)}
+.proj-intro p{color:var(--tan);line-height:1.8;max-width:600px;margin-bottom:3.5rem}
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:1px;background:var(--border)}
+.pcard{background:var(--card);padding:2.2rem;cursor:pointer;transition:background 0.3s;position:relative;overflow:hidden}
+.pcard::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));transform:scaleX(0);transition:transform 0.3s;transform-origin:left}
+.pcard:hover{background:var(--card2)}
+.pcard:hover::before{transform:scaleX(1)}
+.pnum{font-family:'Space Mono',monospace;font-size:0.65rem;letter-spacing:0.2em;color:var(--accent);margin-bottom:1.2rem;opacity:0.7}
+.picon{width:44px;height:44px;display:flex;align-items:center;justify-content:center;margin-bottom:1.2rem;font-size:1.4rem;background:rgba(200,150,90,0.08);border:1px solid rgba(200,150,90,0.15);border-radius:2px}
+.pname{font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:700;margin-bottom:0.5rem}
+.prole{font-size:0.8rem;color:var(--muted);margin-bottom:1.2rem}
+.prole span{color:var(--accent2)}
+.ptags{display:flex;flex-wrap:wrap;gap:0.35rem;margin-bottom:1.2rem}
+.ptag{padding:0.2rem 0.6rem;background:rgba(200,150,90,0.07);border:1px solid rgba(200,150,90,0.15);border-radius:2px;font-family:'Space Mono',monospace;font-size:0.65rem;color:var(--accent);letter-spacing:0.03em}
+.pout{padding:0.8rem 1rem;background:rgba(107,143,113,0.07);border-left:2px solid var(--sage);font-size:0.83rem;color:var(--tan);line-height:1.6}
+.pout strong{color:var(--sage)}
+.pmore{display:flex;align-items:center;gap:0.5rem;color:var(--accent);font-family:'Space Mono',monospace;font-size:0.7rem;letter-spacing:0.08em;margin-top:1.2rem;transition:gap 0.2s}
+.pcard:hover .pmore{gap:0.9rem}
+
+.modal-wrap{position:fixed;inset:0;background:rgba(0,0,0,0.82);z-index:1000;display:none;align-items:center;justify-content:center;padding:1.5rem;backdrop-filter:blur(8px)}
+.modal-wrap.open{display:flex}
+.modal-box{background:var(--bg3);border:1px solid var(--border2);max-width:680px;width:100%;max-height:88vh;overflow-y:auto;position:relative}
+.modal-hd{padding:2rem 2rem 1.2rem;border-bottom:1px solid var(--border)}
+.modal-cl{position:absolute;top:1.2rem;right:1.2rem;background:none;border:none;color:var(--muted);font-size:1.4rem;cursor:pointer;transition:color 0.2s;line-height:1;font-family:'Space Mono',monospace}
+.modal-cl:hover{color:var(--cream)}
+.modal-bd{padding:1.5rem 2rem 2rem}
+.msec{margin-bottom:1.4rem}
+.msec h4{font-family:'Space Mono',monospace;font-size:0.65rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--accent);margin-bottom:0.6rem}
+.msec p{color:var(--tan);line-height:1.8;font-size:0.92rem}
+.mvis{height:150px;background:var(--card);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;margin-bottom:1.4rem;font-size:0.83rem;color:var(--muted);text-align:center;padding:1rem}
+
+#achievements{background:var(--bg2)}
+.timeline{position:relative;padding-left:1.8rem}
+.timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,var(--accent),transparent)}
+.titem{position:relative;padding-bottom:2.2rem}
+.titem:last-child{padding-bottom:0}
+.tdot{position:absolute;left:-1.8rem;top:0.15rem;width:8px;height:8px;background:var(--accent);border-radius:0}
+.tyear{font-family:'Space Mono',monospace;font-size:0.65rem;letter-spacing:0.2em;color:var(--accent);text-transform:uppercase;margin-bottom:0.3rem}
+.ttitle{font-family:'Syne',sans-serif;font-size:1.05rem;font-weight:700;margin-bottom:0.25rem}
+.tdesc{color:var(--tan);font-size:0.88rem;line-height:1.7}
+.tbadge{display:inline-block;padding:0.18rem 0.5rem;background:rgba(139,115,85,0.15);border:1px solid rgba(139,115,85,0.3);border-radius:2px;font-family:'Space Mono',monospace;font-size:0.65rem;color:var(--accent3);letter-spacing:0.05em;margin-top:0.4rem}
+
+#skills{background:var(--bg)}
+.skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.sg h3{font-family:'Space Mono',monospace;font-size:0.65rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--muted);margin-bottom:1.4rem}
+.ski{margin-bottom:1.1rem}
+.ski-hd{display:flex;justify-content:space-between;margin-bottom:0.4rem;font-size:0.88rem}
+.ski-n{color:var(--cream)}
+.ski-p{color:var(--muted);font-family:'Space Mono',monospace;font-size:0.72rem}
+.ski-bar{height:2px;background:var(--border2)}
+.ski-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0;transition:width 1.2s cubic-bezier(0.4,0,0.2,1)}
+.soft-tags{display:flex;flex-wrap:wrap;gap:0.45rem}
+.stag{padding:0.4rem 0.9rem;border:1px solid var(--border2);font-size:0.83rem;color:var(--muted);transition:all 0.2s;cursor:default;border-radius:2px}
+.stag:hover{border-color:var(--accent);color:var(--accent)}
+
+/* UNIVERSE */
+#universe{background:var(--bg2)}
+.uni-tabs{display:flex;gap:0;border-bottom:1px solid var(--border2);margin-bottom:3rem;flex-wrap:wrap}
+.utab{padding:0.9rem 1.8rem;background:none;border:none;color:var(--muted);font-family:'Space Mono',monospace;font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;transition:all 0.2s;border-bottom:2px solid transparent;margin-bottom:-1px}
+.utab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.utab:hover:not(.active){color:var(--tan)}
+.upanel{display:none}
+.upanel.active{display:block}
+
+/* MUSIC */
+.music-intro{color:var(--tan);font-size:0.95rem;line-height:1.8;max-width:600px;margin-bottom:2.5rem}
+.artists-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:1px;background:var(--border);margin-bottom:3rem}
+.artist-card{background:var(--card);padding:1.5rem 1.2rem;transition:background 0.3s;cursor:default}
+.artist-card:hover{background:var(--card2)}
+.artist-avatar{width:64px;height:64px;border-radius:3px;background:var(--card2);border:1px solid var(--border2);margin-bottom:1rem;overflow:hidden;position:relative}
+.artist-avatar img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.artist-avatar[data-initials]::after{content:attr(data-initials);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;color:var(--accent);background:var(--card2)}
+.artist-name{font-family:'Syne',sans-serif;font-size:0.95rem;font-weight:700;margin-bottom:0.2rem;color:var(--cream)}
+.artist-genre{font-family:'Space Mono',monospace;font-size:0.62rem;color:var(--accent);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:0.5rem}
+.artist-desc{font-size:0.78rem;color:var(--muted);line-height:1.5}
+
+/* SONGS WITH SPOTIFY EMBED */
+.songs-section h3{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:0.5rem;color:var(--cream)}
+.songs-section .section-sub{font-family:'Space Mono',monospace;font-size:0.65rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:1.5rem}
+.songs-embeds{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem}
+.song-embed-wrap{background:var(--card);border:1px solid var(--border);border-radius:4px;overflow:hidden;transition:border-color 0.2s}
+.song-embed-wrap:hover{border-color:var(--border2)}
+.song-embed-wrap iframe{display:block;border:none;border-radius:0}
+
+/* MOVIES */
+.media-intro{color:var(--tan);font-size:0.95rem;line-height:1.8;max-width:600px;margin-bottom:2.5rem}
+.media-filters{display:flex;gap:0.5rem;margin-bottom:2rem;flex-wrap:wrap}
+.mfilt{padding:0.35rem 0.9rem;background:transparent;border:1px solid var(--border2);color:var(--muted);font-family:'Space Mono',monospace;font-size:0.65rem;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;transition:all 0.2s;border-radius:2px}
+.mfilt.on{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.mfilt:hover:not(.on){border-color:var(--accent);color:var(--accent)}
+.media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1px;background:var(--border)}
+.media-card{background:var(--card);position:relative;overflow:hidden;cursor:default;transition:background 0.3s}
+.media-card:hover{background:var(--card2)}
+.media-poster{width:100%;aspect-ratio:2/3;background:var(--card2);position:relative;overflow:hidden}
+.poster-img{width:100%;height:100%;object-fit:cover;display:block}
+.poster-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(26,23,16,0.95) 0%,rgba(26,23,16,0.3) 50%,transparent 100%)}
+.poster-type{position:absolute;top:0.5rem;right:0.5rem;padding:0.15rem 0.4rem;font-family:'Space Mono',monospace;font-size:0.55rem;letter-spacing:0.1em;text-transform:uppercase}
+.type-film{background:rgba(160,82,45,0.7);color:#f4c9a0}
+.type-series{background:rgba(107,143,113,0.7);color:#c8e6c9}
+.type-anime{background:rgba(124,58,237,0.6);color:#ddd6fe}
+.media-info{padding:0.8rem 0.9rem}
+.media-title{font-family:'Syne',sans-serif;font-size:0.82rem;font-weight:700;color:var(--cream);line-height:1.3;margin-bottom:0.2rem}
+.media-year{font-family:'Space Mono',monospace;font-size:0.62rem;color:var(--muted)}
+
+#blog{background:var(--bg)}
+.blog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1px;background:var(--border)}
+.bcard{background:var(--card);padding:2rem;transition:background 0.3s}
+.bcard:hover{background:var(--card2)}
+.bdate{font-family:'Space Mono',monospace;font-size:0.65rem;letter-spacing:0.15em;color:var(--muted);text-transform:uppercase;margin-bottom:0.8rem}
+.btitle{font-family:'Syne',sans-serif;font-size:1.05rem;font-weight:700;margin-bottom:0.7rem;line-height:1.4}
+.bexcerpt{color:var(--tan);font-size:0.88rem;line-height:1.7}
+.btag{display:inline-block;margin-top:0.8rem;font-family:'Space Mono',monospace;font-size:0.65rem;color:var(--accent);letter-spacing:0.1em;text-transform:uppercase}
+
+#contact{background:var(--bg2);text-align:center}
+.contact-inner{max-width:650px;margin:0 auto}
+.cdesc{color:var(--tan);font-size:1rem;line-height:1.8;margin-bottom:2.5rem}
+.clinks{display:flex;justify-content:center;flex-wrap:wrap;gap:0.8rem;margin-bottom:2rem}
+.clink{display:flex;align-items:center;gap:0.6rem;padding:0.9rem 1.4rem;border:1px solid var(--border2);color:var(--muted);text-decoration:none;transition:all 0.3s;font-size:0.88rem;border-radius:2px}
+.clink:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+.email-lk{font-family:'Syne',sans-serif;font-size:clamp(0.9rem,2.2vw,1.3rem);color:var(--cream);font-weight:700;text-decoration:none;border-bottom:1px solid var(--accent);padding-bottom:0.2rem;transition:color 0.2s}
+.email-lk:hover{color:var(--accent)}
+
+footer{padding:1.8rem 2.5rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.8rem}
+footer p{color:var(--muted);font-size:0.78rem;font-family:'Space Mono',monospace}
+
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal.visible{opacity:1;transform:none}
+
+@media(max-width:768px){
+nav ul{display:none}
+section{padding:4rem 1.5rem}
+.about-grid,.skills-grid{grid-template-columns:1fr;gap:2.5rem}
+#hero{padding:0 1.5rem}
+nav{padding:1rem 1.5rem}
+.status-wrap{padding:0 1.5rem}
+footer{padding:1.5rem}
+.songs-embeds{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo-text">Mohaimen Ul Haque</div>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#achievements">Awards</a></li>
+    <li><a href="#universe">Universe</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-scanline"></div>
+  <div class="hero-content">
+    <div class="hero-pixel-badge"><div class="pixel-dot"></div><span class="mono">Dhaka, Bangladesh · SSC 2026 · HSC 2028</span></div>
+    <h1 class="hero-name syne">Mohaimen<span class="line2">Ul Haque</span></h1>
+    <p class="hero-tagline">High school robotics enthusiast building solutions for real-world problems, one prototype at a time.</p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-p">View My Work</a>
+      <a href="#universe" class="btn-s">My Universe</a>
+    </div>
+  </div>
+  <div class="hero-scroll"><div class="scroll-bar"></div><span class="mono">Scroll</span></div>
+</section>
+
+<div class="status-wrap" style="padding-top:0;margin-top:0">
+  <div class="status-bar">
+    <div class="sdot"></div>
+    <span class="slabel">Live</span>
+    <span class="stext"><strong>Currently working on:</strong> Agro-Robot v2</span>
+  </div>
+</div>
+
+<section id="about">
+  <div class="maxw">
+    <div class="about-grid reveal">
+      <div class="about-text">
+        <p class="sec-label">About Me</p>
+        <h2 class="sec-title syne">Building the future,<br>one <span style="color:var(--accent)">circuit</span> at a time.</h2>
+        <p>I am a high school student from Dhaka with a restless curiosity about how the world works and how it could work better. Robotics is not just a hobby for me. It is the way I process problems and actually <strong>do something</strong> about them.</p>
+        <p>Whether I am prototyping a Mars rover or designing a detection system for crop disease, I am driven by the same question: what if this actually worked? That question has taken me to international competitions, research simulations, and late nights in the lab.</p>
+        <p>Beyond the hardware, I lead a team of five, which taught me that building something great means understanding the people building it with you. I care about <strong>sustainability, innovation</strong>, and making technology that means something.</p>
+      </div>
+      <div>
+        <div class="about-stats">
+          <div class="stat-box"><span class="stat-n">3+</span><span class="stat-l">Major Projects</span></div>
+          <div class="stat-box"><span class="stat-n">5</span><span class="stat-l">Team Members Led</span></div>
+          <div class="stat-box"><span class="stat-n">2</span><span class="stat-l">Intl. Applications</span></div>
+          <div class="stat-box"><span class="stat-n syne" style="font-size:1.8rem">Always</span><span class="stat-l">Learning</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="maxw">
+    <div class="proj-intro reveal">
+      <p class="sec-label">Projects</p>
+      <h2 class="sec-title syne">What I have<br>actually built.</h2>
+      <p>Each of these started with a problem I could not stop thinking about. Here is what happened when I decided to do something about it.</p>
+    </div>
+    <div class="proj-grid reveal">
+
+      <div class="pcard" onclick="openModal('rover')">
+        <div class="pnum">01 / Prototype</div>
+        <h3 class="pname syne">Mars Rover Prototype</h3>
+        <p class="prole">Role: <span>Lead Engineer and Team Captain (5 members)</span></p>
+        <div class="ptags"><span class="ptag">Arduino</span><span class="ptag">3D Printing</span><span class="ptag">Servo Control</span><span class="ptag">Mechanical Design</span></div>
+        <div class="pout"><strong>Outcome:</strong> Fully functional six-wheel rover with autonomous obstacle detection and remote telemetry. Presented at school engineering showcase.</div>
+        <div class="pmore">Explore project →</div>
+      </div>
+
+      <div class="pcard" onclick="openModal('agro')">
+        <div class="pnum">02 / Applied AI</div>
+        <h3 class="pname syne">Agro-Robot for Fungus Detection</h3>
+        <p class="prole">Role: <span>Project Lead and ML Developer</span></p>
+        <div class="ptags"><span class="ptag">Python</span><span class="ptag">OpenCV</span><span class="ptag">Raspberry Pi</span><span class="ptag">TF Lite</span></div>
+        <div class="pout"><strong>Outcome:</strong> 87% accuracy in fungal detection across rice paddy test environments.</div>
+        <div class="pmore">Explore project →</div>
+      </div>
+
+      <div class="pcard" onclick="openModal('detector')">
+        <div class="pnum">03 / Physics Sim</div>
+        <h3 class="pname syne">Particle Detector Simulation</h3>
+        <p class="prole">Role: <span>Simulation Developer and Researcher</span></p>
+        <div class="ptags"><span class="ptag">G4Beamline</span><span class="ptag">Python</span><span class="ptag">ROOT</span><span class="ptag">Data Analysis</span></div>
+        <div class="pout"><strong>Outcome:</strong> Results aligned within 4% of published CERN benchmark data.</div>
+        <div class="pmore">Explore project →</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="achievements">
+  <div class="maxw">
+    <div class="reveal">
+      <p class="sec-label">Achievements</p>
+      <h2 class="sec-title syne" style="margin-bottom:3rem">Taking ideas<br>to the world.</h2>
+      <div class="timeline">
+        <div class="titem">
+          <div class="tdot"></div>
+          <div class="tyear">2024 · Research</div>
+          <h3 class="ttitle syne">Particle Detector Experiment Proposal</h3>
+          <p class="tdesc">Contributed to a team research effort and experiment proposal centred on particle detector simulation using G4Beamline and ROOT. Worked alongside teammates to design the methodology, run simulations, and produce results that aligned closely with CERN reference data.</p>
+          <span class="tbadge">Team Research</span>
+        </div>
+        <div class="titem">
+          <div class="tdot"></div>
+          <div class="tyear">2023 · Showcase</div>
+          <h3 class="ttitle syne">Engineering Showcase, Mars Rover</h3>
+          <p class="tdesc">Presented the Mars Rover prototype to 200+ attendees including educators and local engineers. Demonstrated live autonomous navigation and fielded technical questions from the audience.</p>
+          <span class="tbadge">Presentation</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="maxw">
+    <div class="reveal">
+      <p class="sec-label">Skills</p>
+      <h2 class="sec-title syne" style="margin-bottom:3rem">Tools of<br>the trade.</h2>
+      <div class="skills-grid">
+        <div class="sg">
+          <h3>Technical Skills</h3>
+          <div class="ski"><div class="ski-hd"><span class="ski-n">Python</span><span class="ski-p">85%</span></div><div class="ski-bar"><div class="ski-fill" data-w="85"></div></div></div>
+          <div class="ski"><div class="ski-hd"><span class="ski-n">Arduino / Embedded Systems</span><span class="ski-p">75%</span></div><div class="ski-bar"><div class="ski-fill" data-w="75"></div></div></div>
+          <div class="ski"><div class="ski-hd"><span class="ski-n">Computer Vision (OpenCV)</span><span class="ski-p">72%</span></div><div class="ski-bar"><div class="ski-fill" data-w="72"></div></div></div>
+          <div class="ski"><div class="ski-hd"><span class="ski-n">Machine Learning (TF Lite)</span><span class="ski-p">68%</span></div><div class="ski-bar"><div class="ski-fill" data-w="68"></div></div></div>
+          <div class="ski"><div class="ski-hd"><span class="ski-n">G4Beamline / Physics Sim</span><span class="ski-p">65%</span></div><div class="ski-bar"><div class="ski-fill" data-w="65"></div></div></div>
+          <div class="ski"><div class="ski-hd"><span class="ski-n">3D Design / Prototyping</span><span class="ski-p">70%</span></div><div class="ski-bar"><div class="ski-fill" data-w="70"></div></div></div>
+        </div>
+        <div class="sg">
+          <h3>Soft Skills</h3>
+          <div class="soft-tags">
+            <span class="stag">Team Leadership</span><span class="stag">Problem Decomposition</span><span class="stag">Research and Learning</span><span class="stag">Project Management</span><span class="stag">Technical Writing</span><span class="stag">Collaboration</span><span class="stag">Public Presentation</span><span class="stag">Iterative Design</span><span class="stag">Creative Thinking</span><span class="stag">Resilience</span><span class="stag">Curiosity</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- UNIVERSE -->
+<section id="universe">
+  <div class="maxw">
+    <div class="reveal">
+      <p class="sec-label">My Universe</p>
+      <h2 class="sec-title syne" style="margin-bottom:0.5rem">The stuff<br>that shapes me.</h2>
+      <p style="color:var(--tan);font-size:0.92rem;margin-bottom:2.5rem">Outside the lab, here is what fills the hours and the headspace.</p>
+      <div class="uni-tabs">
+        <button class="utab active" onclick="switchTab('music',this)">Music</button>
+        <button class="utab" onclick="switchTab('films',this)">Films and Series</button>
+      </div>
+
+      <!-- MUSIC PANEL -->
+      <div class="upanel active" id="panel-music">
+        <p class="music-intro">Music is how I reset. I have a soft spot for anything that refuses to be one thing: jazz that dissolves into noise, metal that has something to say, soul records with too much going on. Here are the artists that have stuck.</p>
+        <div class="artists-grid" id="artists-grid"></div>
+        <div class="songs-section">
+          <h3 class="syne">Current Favourites</h3>
+          <p class="section-sub">Click play on any track below</p>
+          <div class="songs-embeds">
+
+            <div class="song-embed-wrap">
+              <iframe src="https://open.spotify.com/embed/track/4xR3MAscflQ262kMeiKshQ?utm_source=generator&theme=0"
+                width="100%" height="152" frameborder="0"
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                loading="lazy"></iframe>
+            </div>
+
+            <div class="song-embed-wrap">
+              <iframe src="https://open.spotify.com/embed/track/1mM2u5TRMdUKsIfZKEI6yJ?utm_source=generator&theme=0"
+                width="100%" height="152" frameborder="0"
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                loading="lazy"></iframe>
+            </div>
+
+            <div class="song-embed-wrap">
+              <iframe src="https://open.spotify.com/embed/track/3iKOfCVBylKnjQFzJy41vm?utm_source=generator&theme=0"
+                width="100%" height="152" frameborder="0"
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                loading="lazy"></iframe>
+            </div>
+
+            <div class="song-embed-wrap">
+              <iframe src="https://open.spotify.com/embed/track/29AoLSawOei7SjZtuk28UB?utm_source=generator&theme=0"
+                width="100%" height="152" frameborder="0"
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                loading="lazy"></iframe>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- FILMS PANEL -->
+      <div class="upanel" id="panel-films">
+        <p class="media-intro">My taste runs from Ghibli's quiet heartbreaks to the slow burn of Breaking Bad. Cinema that takes its time and earns it. Here is the list, in no particular order of love.</p>
+        <div class="media-filters">
+          <button class="mfilt on" onclick="filterMedia('all',this)">All</button>
+          <button class="mfilt" onclick="filterMedia('anime',this)">Anime</button>
+          <button class="mfilt" onclick="filterMedia('film',this)">Film</button>
+          <button class="mfilt" onclick="filterMedia('series',this)">Series</button>
+        </div>
+        <div class="media-grid" id="media-grid"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="blog">
+  <div class="maxw">
+    <div class="reveal">
+      <p class="sec-label">Insights</p>
+      <h2 class="sec-title syne" style="margin-bottom:3rem">Things I learned<br>the hard way.</h2>
+      <div class="blog-grid">
+        <div class="bcard">
+          <div class="bdate">Nov 2024 · Reflections</div>
+          <h3 class="btitle syne">Why My Robot Failed Three Times Before It Worked</h3>
+          <p class="bexcerpt">Failure in robotics is specific. A motor burns out, a sensor gives garbage readings, your logic is fine but your wiring is not. I broke down all three points where the Agro-Robot stopped working and what I actually learned from each one.</p>
+          <span class="btag">Failure and Growth</span>
+        </div>
+        <div class="bcard">
+          <div class="bdate">Sep 2024 · Research</div>
+          <h3 class="btitle syne">Teaching Myself Particle Physics at 17</h3>
+          <p class="bexcerpt">G4Beamline was not designed for high school students. There were no tutorials made for my level. So I started from the documentation, worked through it slowly, and eventually got the simulations running.</p>
+          <span class="btag">Self-learning</span>
+        </div>
+        <div class="bcard">
+          <div class="bdate">Jul 2024 · Leadership</div>
+          <h3 class="btitle syne">What Leading a Team Taught Me About Myself</h3>
+          <p class="bexcerpt">I thought leading a team meant having all the answers. It does not. It means knowing which questions to ask, when to push and when to listen, and how to make people believe in something before it exists.</p>
+          <span class="btag">Leadership</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-inner reveal">
+    <p class="sec-label" style="justify-content:center">Contact</p>
+    <h2 class="sec-title syne" style="margin-bottom:1rem">Let us build<br>something.</h2>
+    <p class="cdesc">Always open to connecting with people who are curious, driven, and working on things that matter. Whether you want to collaborate, talk shop, or just have a good conversation about robotics, reach out.</p>
+    <div style="margin-bottom:2rem"><a href="/cdn-cgi/l/email-protection#44292b2c252d29212a31282c253531217d74747426042329252d286a272b29" class="email-lk"><span class="__cf_email__" data-cfemail="3c5153545d555159524950545d4d4959050c0c0c5e7c5b515d5550125f5351">[email&#160;protected]</span></a></div>
+    <div class="clinks">
+      <a href="https://github.com/MohaimenUlHaque16219" target="_blank" class="clink">GitHub</a>
+      <a href="https://open.spotify.com/user/31mb3mez3m6y4dcocz4be34fti3i" target="_blank" class="clink">Spotify</a>
+      <a href="/cdn-cgi/l/email-protection#e78a888f868e8a8289928b8f86969282ded7d7d785a7808a868e8bc984888a" class="clink">Send Email</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2024 Mohaimen Ul Haque · Dhaka, Bangladesh</p>
+  <p>Built with curiosity and too much caffeine.</p>
+</footer>
+
+<!-- PROJECT MODAL -->
+<div class="modal-wrap" id="modal-wrap" onclick="closeModal(event)">
+  <div class="modal-box">
+    <button class="modal-cl" onclick="closeModal()">×</button>
+    <div id="modal-inner"></div>
+  </div>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+const artists=[
+  {name:'David Bowie',genre:'Art Rock / Glam',desc:'Ziggy Stardust, Aladdin Sane, Blackstar. A career-long reinvention that never felt forced, always felt true.',img:'david-bowie.jpg'},
+  {name:'Jeff Buckley',genre:'Alternative / Soul',desc:'Grace is one of the most emotionally naked records ever made. That voice does not sound like it belongs to this world.',img:'jeff-buckley.jpg'},
+  {name:'Frank Ocean',genre:'R&B / Soul',desc:'Raw, confessional, cinematic. Channel Orange changed what emotional honesty sounds like in pop music.',img:'frank-ocean.jpg'},
+  {name:'The Wires',genre:'Experimental',desc:'Layered textures and restless energy. Music that sounds like it is still figuring itself out.',img:'the-wires.jpg'},
+  {name:'Radiohead',genre:'Art Rock',desc:'OK Computer is a document of late-century anxiety. Still feels like it was recorded last week.',img:'radiohead.jpg'},
+  {name:'Megadeth',genre:'Thrash Metal',desc:'Technically vicious, lyrically sharp. Rust in Peace is a masterclass in controlled aggression.',img:'megadeth.jpg'},
+  {name:'Judas Priest',genre:'Heavy Metal',desc:'The architects of a sound. British Steel proved metal did not need to be complex to be powerful.',img:'judas-priest.jpg'},
+  {name:'Metallica',genre:'Heavy Metal',desc:'The Black Album in a car at night. There is nothing quite like it.',img:'metallica.jpg'},
+  {name:'Nirvana',genre:'Grunge',desc:'Nevermind hit like a freight train. Kurt Cobain wrote hooks that felt like confessions.',img:'nirvana.jpg'},
+  {name:'Art Blakey',genre:'Hard Bop',desc:'His drumming is a force of nature. A Night in Tunisia is still one of the most alive recordings ever made.',img:'art-blakey.jpg'},
+  {name:'The Jazz Messengers',genre:'Hard Bop',desc:'The band that schooled a generation of musicians. Moanin is pure fire.',img:'jazz-messengers.jpg'},
+  {name:'Miles Davis',genre:'Jazz',desc:'Kind of Blue is where jazz and meditation meet. Bitches Brew is where it decided to break the rules.',img:'miles-davis.jpg'},
+  {name:'Belong',genre:'Shoegaze / Ambient',desc:'October Language is the sound of something dissolving in the best possible way.',img:'belong.jpg'},
+  {name:'John Lennon',genre:'Rock / Folk',desc:'Imagine still lands. A three-minute argument that the world could be different.',img:'john-lennon.jpg'},
+  {name:'Morrissey / The Smiths',genre:'Indie Rock',desc:'The Queen Is Dead is the record for everyone who ever felt slightly out of place in the world.',img:'the-smiths.jpg'},
+];
+
+const media=[
+  {title:'The Wind Rises',year:'2013',type:'anime',img:'wind-rises.jpg'},
+  {title:'The Tale of the Princess Kaguya',year:'2013',type:'anime',img:'kaguya.jpg'},
+  {title:'Spirited Away',year:'2001',type:'anime',img:'spirited-away.jpg'},
+  {title:'Porco Rosso',year:'1992',type:'anime',img:'porco-rosso.jpg'},
+  {title:'Ocean Waves',year:'1993',type:'anime',img:'ocean-waves.jpg'},
+  {title:'Grave of the Fireflies',year:'1988',type:'anime',img:'grave-fireflies.jpg'},
+  {title:'Only Yesterday',year:'1991',type:'anime',img:'only-yesterday.jpg'},
+  {title:'The Godfather',year:'1972',type:'film',img:'godfather.jpg'},
+  {title:'Naruto',year:'2002',type:'anime',img:'naruto.jpg'},
+  {title:'One Piece',year:'1999',type:'anime',img:'one-piece.jpg'},
+  {title:'Breaking Bad',year:'2008',type:'series',img:'breaking-bad.jpg'},
+  {title:'Fullmetal Alchemist',year:'2009',type:'anime',img:'fma.jpg'},
+  {title:'Chernobyl',year:'2019',type:'series',img:'chernobyl.jpg'},
+  {title:'Dark',year:'2017',type:'series',img:'dark.jpg'},
+  {title:'Dune Part One',year:'2021',type:'film',img:'dune-1.jpg'},
+  {title:'Dune Part Two',year:'2024',type:'film',img:'dune-2.jpg'},
+];
+
+function buildArtists(){
+  const g=document.getElementById('artists-grid');
+  g.innerHTML=artists.map(a=>`
+    <div class="artist-card">
+      <div class="artist-avatar">
+        <img src="${a.img}" alt="${a.name}" onerror="this.style.display='none';this.parentNode.setAttribute('data-initials','${a.name.charAt(0)}')">
+      </div>
+      <div class="artist-name syne">${a.name}</div>
+      <div class="artist-genre">${a.genre}</div>
+      <div class="artist-desc">${a.desc}</div>
+    </div>
+  `).join('');
+}
+
+function buildMedia(filter){
+  const g=document.getElementById('media-grid');
+  const typeLabel={film:'Film',series:'Series',anime:'Anime'};
+  const typeClass={film:'type-film',series:'type-series',anime:'type-anime'};
+  const filtered=filter==='all'?media:media.filter(m=>m.type===filter);
+  g.innerHTML=filtered.map(m=>`
+    <div class="media-card" data-type="${m.type}">
+      <div class="media-poster">
+        <img src="${m.img}" alt="${m.title}" class="poster-img" onerror="this.style.opacity='0'">
+        <div class="poster-overlay"></div>
+        <span class="poster-type ${typeClass[m.type]}">${typeLabel[m.type]}</span>
+      </div>
+      <div class="media-info">
+        <div class="media-title syne">${m.title}</div>
+        <div class="media-year">${m.year}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function switchTab(id,btn){
+  document.querySelectorAll('.upanel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.utab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('panel-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function filterMedia(filter,btn){
+  document.querySelectorAll('.mfilt').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  buildMedia(filter);
+}
+
+buildArtists();
+buildMedia('all');
+
+const modals={
+  rover:{title:'Mars Rover Prototype',emoji:'🚀',num:'Project 01',
+    problem:'Mars exploration demands robotics that survive extreme terrain with zero room for error. I wanted to understand hands-on what that engineering requires and whether a high school team with off-the-shelf parts could get close.',
+    role:'Led a five-member team as both project captain and lead mechanical and software engineer. Divided sub-systems among teammates, then integrated everything.',
+    tools:'Arduino Mega, 3D-printed PLA chassis, servo motors, HC-SR04 ultrasonic sensors, RF module for telemetry.',
+    outcome:'Fully functional six-wheeled rover with real-time obstacle avoidance, manual override capability, and live telemetry dashboard. Completed in six weeks. Presented at school engineering showcase to 200+ attendees.',
+    vis:'Six-wheel drive · Autonomous nav · RF telemetry'},
+  agro:{title:'Agro-Robot for Fungus Detection',emoji:'🌾',num:'Project 02',
+    problem:'Fungal blight destroys 20 to 30 percent of rice crops in Bangladesh every season. Traditional detection is visual and late. Earlier detection by even five to seven days dramatically improves treatment outcomes.',
+    role:'Project lead and primary ML developer. Designed the detection pipeline, trained the model on labeled image data, and integrated it with the physical robot platform.',
+    tools:'Python 3.9, OpenCV for image preprocessing, TensorFlow Lite for edge inference, Raspberry Pi 4, Pi Camera Module, custom motorized chassis.',
+    outcome:'87% classification accuracy on held-out test images. Field trials in a controlled paddy environment showed consistent detection performance at varying light conditions.',
+    vis:'Camera → OpenCV → TF Lite Model → Alert System · 87% Accuracy in Field Tests'},
+  detector:{title:'Particle Detector Simulation',emoji:'⚛️',num:'Project 03',
+    problem:'Particle physics experiments require massive accelerators and cost millions. But the simulation tools used by real physicists are publicly available. I wanted to see how close I could get to real experimental results using only software.',
+    role:'Independent researcher and simulation developer. Self-taught G4Beamline geometry scripting and ROOT data analysis from documentation and CERN public resources. No formal supervision.',
+    tools:'G4Beamline (Geant4-based), ROOT Framework for histogramming, Python for data post-processing, CERN public datasets for validation.',
+    outcome:'Simulated muon beam trajectories through a virtual detector geometry. Momentum distribution curves aligned within 4% of CERN benchmark data. Documented in a 12-page technical report.',
+    vis:'Beam Definition → G4Beamline → Particle Tracking → ROOT Analysis · 4% deviation from benchmark'}
+};
+
+function openModal(id){
+  const m=modals[id];
+  document.getElementById('modal-inner').innerHTML=`
+    <div class="modal-hd">
+      <div style="font-family:'Space Mono',monospace;font-size:0.65rem;letter-spacing:0.25em;color:var(--accent);margin-bottom:0.4rem">${m.num}</div>
+      <h2 class="syne" style="font-size:1.5rem;font-weight:800;color:var(--cream)">${m.title}</h2>
+    </div>
+    <div class="modal-bd">
+      <div class="mvis">${m.emoji} &nbsp; ${m.vis}</div>
+      <div class="msec"><h4>The Problem</h4><p>${m.problem}</p></div>
+      <div class="msec"><h4>My Role</h4><p>${m.role}</p></div>
+      <div class="msec"><h4>Tools and Technologies</h4><p>${m.tools}</p></div>
+      <div class="msec"><h4>Outcome</h4><p>${m.outcome}</p></div>
+    </div>`;
+  document.getElementById('modal-wrap').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function closeModal(e){
+  if(!e||e.target===document.getElementById('modal-wrap')||e.currentTarget.classList.contains('modal-cl')){
+    document.getElementById('modal-wrap').classList.remove('open');
+    document.body.style.overflow='';
+  }
+}
+
+const reveals=document.querySelectorAll('.reveal');
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}});
+},{threshold:0.08});
+reveals.forEach(r=>obs.observe(r));
+
+const skillFills=document.querySelectorAll('.ski-fill');
+const sobs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.style.width=e.target.getAttribute('data-w')+'%';sobs.unobserve(e.target)}});
+},{threshold:0.5});
+skillFills.forEach(s=>sobs.observe(s));
+</script>
+</body>
+</html>
