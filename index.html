@@ -141,7 +141,8 @@ section{padding:5.5rem 2.5rem}
 .artist-card:hover{background:var(--card2)}
 .artist-avatar{width:64px;height:64px;border-radius:3px;background:var(--card2);border:1px solid var(--border2);margin-bottom:1rem;overflow:hidden;position:relative}
 .artist-avatar img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
-.artist-avatar[data-initials]::after{content:attr(data-initials);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;color:var(--accent);background:var(--card2)}
+.artist-avatar .av-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;color:var(--accent);background:var(--card2);z-index:0}
+.artist-avatar img.loaded{position:relative;z-index:1}
 .artist-name{font-family:'Syne',sans-serif;font-size:0.95rem;font-weight:700;margin-bottom:0.2rem;color:var(--cream)}
 .artist-genre{font-family:'Space Mono',monospace;font-size:0.62rem;color:var(--accent);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:0.5rem}
 .artist-desc{font-size:0.78rem;color:var(--muted);line-height:1.5}
@@ -164,7 +165,8 @@ section{padding:5.5rem 2.5rem}
 .media-card{background:var(--card);position:relative;overflow:hidden;cursor:default;transition:background 0.3s}
 .media-card:hover{background:var(--card2)}
 .media-poster{width:100%;aspect-ratio:2/3;background:var(--card2);position:relative;overflow:hidden}
-.poster-img{width:100%;height:100%;object-fit:cover;display:block}
+.media-poster .poster-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:0.5rem;text-align:center;font-family:'Space Mono',monospace;font-size:0.6rem;color:var(--muted);letter-spacing:0.03em;line-height:1.5;z-index:0}
+.poster-img{width:100%;height:100%;object-fit:cover;display:block;position:relative;z-index:1}
 .poster-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(26,23,16,0.95) 0%,rgba(26,23,16,0.3) 50%,transparent 100%)}
 .poster-type{position:absolute;top:0.5rem;right:0.5rem;padding:0.15rem 0.4rem;font-family:'Space Mono',monospace;font-size:0.55rem;letter-spacing:0.1em;text-transform:uppercase}
 .type-film{background:rgba(160,82,45,0.7);color:#f4c9a0}
@@ -461,11 +463,11 @@ footer{padding:1.5rem}
     <p class="sec-label" style="justify-content:center">Contact</p>
     <h2 class="sec-title syne" style="margin-bottom:1rem">Let us build<br>something.</h2>
     <p class="cdesc">Always open to connecting with people who are curious, driven, and working on things that matter. Whether you want to collaborate, talk shop, or just have a good conversation about robotics, reach out.</p>
-    <div style="margin-bottom:2rem"><a href="/cdn-cgi/l/email-protection#44292b2c252d29212a31282c253531217d74747426042329252d286a272b29" class="email-lk"><span class="__cf_email__" data-cfemail="3c5153545d555159524950545d4d4959050c0c0c5e7c5b515d5550125f5351">[email&#160;protected]</span></a></div>
+    <div style="margin-bottom:2rem"><a href="mailto:mohaimenulhaque9000b@gmail.com" class="email-lk">mohaimenulhaque9000b@gmail.com</a></div>
     <div class="clinks">
-      <a href="https://github.com/MohaimenUlHaque16219" target="_blank" class="clink">GitHub</a>
-      <a href="https://open.spotify.com/user/31mb3mez3m6y4dcocz4be34fti3i" target="_blank" class="clink">Spotify</a>
-      <a href="/cdn-cgi/l/email-protection#e78a888f868e8a8289928b8f86969282ded7d7d785a7808a868e8bc984888a" class="clink">Send Email</a>
+      <a href="https://github.com/MohaimenUlHaque16219" target="_blank" rel="noopener noreferrer" class="clink">GitHub</a>
+      <a href="https://open.spotify.com/user/31mb3mez3m6y4dcocz4be34fti3i" target="_blank" rel="noopener noreferrer" class="clink">Spotify</a>
+      <a href="mailto:mohaimenulhaque9000b@gmail.com" class="clink">Send Email</a>
     </div>
   </div>
 </section>
@@ -483,7 +485,7 @@ footer{padding:1.5rem}
   </div>
 </div>
 
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+<script>
 const artists=[
   {name:'David Bowie',genre:'Art Rock / Glam',desc:'Ziggy Stardust, Aladdin Sane, Blackstar. A career-long reinvention that never felt forced, always felt true.',img:'david-bowie.jpg'},
   {name:'Jeff Buckley',genre:'Alternative / Soul',desc:'Grace is one of the most emotionally naked records ever made. That voice does not sound like it belongs to this world.',img:'jeff-buckley.jpg'},
@@ -526,7 +528,8 @@ function buildArtists(){
   g.innerHTML=artists.map(a=>`
     <div class="artist-card">
       <div class="artist-avatar">
-        <img src="${a.img}" alt="${a.name}" onerror="this.style.display='none';this.parentNode.setAttribute('data-initials','${a.name.charAt(0)}')">
+        <span class="av-fallback">${a.name.charAt(0)}</span>
+        <img src="${a.img}" alt="${a.name}" class="loaded" onerror="this.remove()">
       </div>
       <div class="artist-name syne">${a.name}</div>
       <div class="artist-genre">${a.genre}</div>
@@ -543,7 +546,8 @@ function buildMedia(filter){
   g.innerHTML=filtered.map(m=>`
     <div class="media-card" data-type="${m.type}">
       <div class="media-poster">
-        <img src="${m.img}" alt="${m.title}" class="poster-img" onerror="this.style.opacity='0'">
+        <div class="poster-fallback">${m.title}</div>
+        <img src="${m.img}" alt="${m.title}" class="poster-img" onerror="this.remove()">
         <div class="poster-overlay"></div>
         <span class="poster-type ${typeClass[m.type]}">${typeLabel[m.type]}</span>
       </div>
@@ -572,23 +576,23 @@ buildArtists();
 buildMedia('all');
 
 const modals={
-  rover:{title:'Mars Rover Prototype',emoji:'🚀',num:'Project 01',
+  rover:{title:'Mars Rover Prototype',num:'Project 01',
     problem:'Mars exploration demands robotics that survive extreme terrain with zero room for error. I wanted to understand hands-on what that engineering requires and whether a high school team with off-the-shelf parts could get close.',
-    role:'Led a five-member team as both project captain and lead mechanical and software engineer. Divided sub-systems among teammates, then integrated everything.',
+    role:'Led a five-member team as both project captain and lead engineer. Divided sub-systems among teammates, then integrated everything into a working prototype.',
     tools:'Arduino Mega, 3D-printed PLA chassis, servo motors, HC-SR04 ultrasonic sensors, RF module for telemetry.',
     outcome:'Fully functional six-wheeled rover with real-time obstacle avoidance, manual override capability, and live telemetry dashboard. Completed in six weeks. Presented at school engineering showcase to 200+ attendees.',
     vis:'Six-wheel drive · Autonomous nav · RF telemetry'},
-  agro:{title:'Agro-Robot for Fungus Detection',emoji:'🌾',num:'Project 02',
+  agro:{title:'Agro-Robot for Fungus Detection',num:'Project 02',
     problem:'Fungal blight destroys 20 to 30 percent of rice crops in Bangladesh every season. Traditional detection is visual and late. Earlier detection by even five to seven days dramatically improves treatment outcomes.',
     role:'Project lead and primary ML developer. Designed the detection pipeline, trained the model on labeled image data, and integrated it with the physical robot platform.',
     tools:'Python 3.9, OpenCV for image preprocessing, TensorFlow Lite for edge inference, Raspberry Pi 4, Pi Camera Module, custom motorized chassis.',
     outcome:'87% classification accuracy on held-out test images. Field trials in a controlled paddy environment showed consistent detection performance at varying light conditions.',
     vis:'Camera → OpenCV → TF Lite Model → Alert System · 87% Accuracy in Field Tests'},
-  detector:{title:'Particle Detector Simulation',emoji:'⚛️',num:'Project 03',
-    problem:'Particle physics experiments require massive accelerators and cost millions. But the simulation tools used by real physicists are publicly available. I wanted to see how close I could get to real experimental results using only software.',
-    role:'Independent researcher and simulation developer. Self-taught G4Beamline geometry scripting and ROOT data analysis from documentation and CERN public resources. No formal supervision.',
+  detector:{title:'Particle Detector Simulation',num:'Project 03',
+    problem:'Particle physics experiments require massive accelerators and cost millions to run. The simulation tools used by real physicists are publicly available though, and our team wanted to see how close we could get to genuine experimental results.',
+    role:'Contributed as part of a team to an experiment proposal and simulation project. Helped design the methodology, run the simulations, and interpret output against published reference data.',
     tools:'G4Beamline (Geant4-based), ROOT Framework for histogramming, Python for data post-processing, CERN public datasets for validation.',
-    outcome:'Simulated muon beam trajectories through a virtual detector geometry. Momentum distribution curves aligned within 4% of CERN benchmark data. Documented in a 12-page technical report.',
+    outcome:'Simulated muon beam trajectories through a virtual detector geometry. Momentum distribution curves aligned within 4% of CERN benchmark data. Documented in a formal experiment proposal report.',
     vis:'Beam Definition → G4Beamline → Particle Tracking → ROOT Analysis · 4% deviation from benchmark'}
 };
 
@@ -600,7 +604,7 @@ function openModal(id){
       <h2 class="syne" style="font-size:1.5rem;font-weight:800;color:var(--cream)">${m.title}</h2>
     </div>
     <div class="modal-bd">
-      <div class="mvis">${m.emoji} &nbsp; ${m.vis}</div>
+      <div class="mvis">${m.vis}</div>
       <div class="msec"><h4>The Problem</h4><p>${m.problem}</p></div>
       <div class="msec"><h4>My Role</h4><p>${m.role}</p></div>
       <div class="msec"><h4>Tools and Technologies</h4><p>${m.tools}</p></div>
